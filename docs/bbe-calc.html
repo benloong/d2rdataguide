@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang=en>
+
 <head>
     <title>BBE/Calc Fields - Diablo II: Resurrected Data Guide</title>
-    <link rel="icon" type="image/x-icon" href="../media/DiabloII.ico"/>
+    <link rel="icon" type="image/x-icon" href="../media/DiabloII.ico" />
     <link rel="stylesheet" href="../style/main.css" />
 </head>
+
 <body>
     <div id="page">
         <nav id="site-sidebar" class="sidebar">
@@ -13,23 +15,32 @@
         <div class="content">
             <h1>BBE/Calc Fields</h1>
             <p>
-                Calc fields, known internally as BBE, are formulae strings that are evaluated at run-time. It is a powerful tool that allows code functions to use custom inputs.
+                Calc fields, known internally as BBE, are formulae strings that are evaluated at run-time. It is a
+                powerful tool that allows code functions to use custom inputs.
             </p>
             <p>
-                What does BBE stand for? Nobody knows! Some guesses are Binary Bytecode Evaluator, Binary Big Endian, and Big Bad Evaluator.
+                What does BBE stand for? Nobody knows! Some guesses are Binary Bytecode Evaluator, Binary Big Endian,
+                and Big Bad Evaluator.
             </p>
             <h2 id="examples">Examples</h2>
             <p>
-                For example, this BBE string is how the Zakarum enemies calculate their healing skill percent: "<code>15+5*lvl</code>". This evaluates to 15 plus 5 times the skill level.
+                For example, this BBE string is how the Zakarum enemies calculate their healing skill percent:
+                "<code>15+5*lvl</code>". This evaluates to 15 plus 5 times the skill level.
             </p>
             <p>
-                Another example, this is how Sorceress Charged Bolts calculates the amount of missiles to spawn: "<code>min(24,ln12)</code>". This takes the minumum value between 24 and the linear function of the skill's parameter 1 and 2 based on skill level.
+                Another example, this is how Sorceress Charged Bolts calculates the amount of missiles to spawn:
+                "<code>min(24,ln12)</code>". This takes the minumum value between 24 and the linear function of the
+                skill's parameter 1 and 2 based on skill level.
             </p>
             <p>
-                Lets get crazier, this is how Barbarian Stun calculates its damage synergy: "<code>skill('Bash'.blvl)*par8</code>". This evaluates to the current base skill level of Bash multiplied by Stun's parameter 8.
+                Lets get crazier, this is how Barbarian Stun calculates its damage synergy:
+                "<code>skill('Bash'.blvl)*par8</code>". This evaluates to the current base skill level of Bash
+                multiplied by Stun's parameter 8.
             </p>
             <p>
-                It can get pretty nuts, like the HP % of Necromancer Clay Golem: "<code>(100+(par1 * (lvl - 1)))*(100+skill('Golem Mastery'.ln12) + (skill('BloodGolem'.blvl)*skill('BloodGolem'.par8)))/100-100</code>." I won't explain that one but trust that it works!
+                It can get pretty nuts, like the HP % of Necromancer Clay Golem:
+                "<code>(100+(par1 * (lvl - 1)))*(100+skill('Golem Mastery'.ln12) + (skill('BloodGolem'.blvl)*skill('BloodGolem'.par8)))/100-100</code>."
+                I won't explain that one but trust that it works!
             </p>
             <h2 id="operators">Operators</h2>
             <p>
@@ -111,14 +122,22 @@
                 </tbody>
             </table>
             <p>
-                In BBE, 0 is false and not-0 is true. You can get creative and use * as an "and" operator and + as an "or" operator. For example, "<code>1 * 0 * 1</code>" is always 0, so that's effectively an "and". "<code>1 + 0 + 1</code>" is always 2, so that's effectively an "or".
+                In BBE, 0 is false and not-0 is true. You can get creative and use * as an "and" operator and + as an
+                "or" operator. For example, "<code>1 * 0 * 1</code>" is always 0, so that's effectively an "and".
+                "<code>1 + 0 + 1</code>" is always 2, so that's effectively an "or".
             </p>
             <h2 id="scopes">Scopes and Identifiers</h2>
             <p>
-                There are a few scopes of BBE functions. These scopes can have identifiers, which are text that reperesent a value. For example, "blvl" or "hpa1". A full reference of what identifiers are available to a scope can be seen in their corresponding txt file.
+                There are a few scopes of BBE functions. These scopes can have identifiers, which are text that
+                reperesent a value. For example, "blvl" or "hpa1". A full reference of what identifiers are available to
+                a scope can be seen in their corresponding txt file.
             </p>
             <p>
-                When writing a BBE formulae, it is important to know that file you're writing it in, as that will influence the base behavior of that formulae. For example, if I am writing a formula in <a href="../files/skills.html" target="_blank" class="reference-link">skills.txt</a>, the base scope will be a "skill" scope, meaning I can input skill identifiers without calling the "skill" function (described later).
+                When writing a BBE formulae, it is important to know that file you're writing it in, as that will
+                influence the base behavior of that formulae. For example, if I am writing a formula in <a
+                    href="../files/skills.html" target="_blank" class="reference-link">skills.txt</a>, the base scope
+                will be a "skill" scope, meaning I can input skill identifiers without calling the "skill" function
+                (described later).
             </p>
             <table>
                 <thead>
@@ -131,12 +150,14 @@
                 <tbody>
                     <tr>
                         <td>Skill</td>
-                        <td><a href="../files/skillcalc.html" target="_blank" class="reference-link">skillcalc.txt</a></td>
+                        <td><a href="../files/skillcalc.html" target="_blank" class="reference-link">skillcalc.txt</a>
+                        </td>
                         <td>Accepts a constant number or a skill identifier.</td>
                     </tr>
                     <tr>
                         <td>Missile</td>
-                        <td><a href="../files/misscalc.html" target="_blank" class="reference-link">misscalc.txt</a></td>
+                        <td><a href="../files/misscalc.html" target="_blank" class="reference-link">misscalc.txt</a>
+                        </td>
                         <td>Accepts a constant number or a missile identifier.</td>
                     </tr>
                     <tr>
@@ -161,7 +182,12 @@
                 There are a few functions available to BBE formulae.
             </p>
             <p>
-                Functions might have parameters, and those parameters will be separated by either a comma ',' or a period '.'. If a comma is used, the following paramter can either be a constant (ex. '5') or an identifier (ex. 'lvl'). If a period is used, the following parameter is always treated as a constant. You might be thinking, "thats weird, functions like 'skill' use a period followed by an identifier. This is because some functions have custom parameter handling that forces them to be identifiers. It is best practice to always use the syntax in the "Usage" section below.
+                Functions might have parameters, and those parameters will be separated by either a comma ',' or a
+                period '.'. If a comma is used, the following paramter can either be a constant (ex. '5') or an
+                identifier (ex. 'lvl'). If a period is used, the following parameter is always treated as a constant.
+                You might be thinking, "thats weird, functions like 'skill' use a period followed by an identifier. This
+                is because some functions have custom parameter handling that forces them to be identifiers. It is best
+                practice to always use the syntax in the "Usage" section below.
             </p>
             <table>
                 <thead>
@@ -203,29 +229,38 @@
                     <tr>
                         <td>stat</td>
                         <td><code>stat('Stat Name'.parameter)</code></td>
-                        <td>Gets the stat value on the unit. Valid paramters are:<br>"accr": The accrued value between all sources.<br>"base": The base value.<br>"mod": Same as "accr". The intention here might have been the modified value from the base.</td>
+                        <td>Gets the stat value on the unit. Valid paramters are:<br>"accr": The accrued value between
+                            all sources.<br>"base": The base value.<br>"mod": Same as "accr". The intention here might
+                            have been the modified value from the base.</td>
                     </tr>
                     <tr>
                         <td>sklvl</td>
                         <td><code>sklvl('Skill Name'.identifierToGetLevel.identifier)</code></td>
-                        <td>Gets an identifier for a skill at a specified level. The specified level must be an identifier of the base BBE scope.</td>
+                        <td>Gets an identifier for a skill at a specified level. The specified level must be an
+                            identifier of the base BBE scope.</td>
                     </tr>
                     <tr>
                         <td>sksrc</td>
                         <td><code>sksrc('Skill Name'.identifier)</code></td>
-                        <td>Gets an identifier for a skill based on the source unit's level in that skill. The source unit is the same unit used for the "skill" function for skill, missile, item, and treasure class scope BBEs. For monster scope BBEs it is a unit that is passed in by the caller, usually the caster of a skill.</td>
+                        <td>Gets an identifier for a skill based on the source unit's level in that skill. The source
+                            unit is the same unit used for the "skill" function for skill, missile, item, and treasure
+                            class scope BBEs. For monster scope BBEs it is a unit that is passed in by the caller,
+                            usually the caster of a skill.</td>
                     </tr>
                     <tr>
                         <td>cond</td>
                         <td><code>cond('Condition Name', parameter(optional))</code></td>
-                        <td>Evaluates a condition, returning either 0 for false or 1 for true. See <a href="#conditions">Conditions</a>.</td>
+                        <td>Evaluates a condition, returning either 0 for false or 1 for true. See <a
+                                href="#conditions">Conditions</a>.</td>
                     </tr>
                 </tbody>
             </table>
 
             <h2 id="conditions">Conditions</h2>
             <p>
-                As mentioned earlier, one of the functions available is the Condition, or "cond", function. Conditions, like Identifiers, are strings that tie to code. Unlike Identifiers, these always return either 0 for false or 1 for true and may be called from anywhere.
+                As mentioned earlier, one of the functions available is the Condition, or "cond", function. Conditions,
+                like Identifiers, are strings that tie to code. Unlike Identifiers, these always return either 0 for
+                false or 1 for true and may be called from anywhere.
             </p>
             <p>
                 The list of available conditions is as follows:
@@ -271,13 +306,16 @@
                     <tr>
                         <td>Desecrated</td>
                         <td><code>cond('Desecrated')</code></td>
-                        <td>Check if a unit is a considered desecrated (aka terrorized). If the unit is a monster, check if it is desecrated. If the unit is a player, check if it is inside a desecrated level. If the main unit of the scope is a missile or item, we check its source unit instead.</td>
+                        <td>Check if a unit is a considered desecrated (aka terrorized). If the unit is a monster, check
+                            if it is desecrated. If the unit is a player, check if it is inside a desecrated level. If
+                            the main unit of the scope is a missile or item, we check its source unit instead.</td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>Difficulty</td>
                         <td><code>cond('Difficulty', param)</code></td>
-                        <td>Check if the game is set to a specific difficulty level. If the main unit of the scope is a missile or item, we check its source unit (owner) instead.</td>
+                        <td>Check if the game is set to a specific difficulty level. If the main unit of the scope is a
+                            missile or item, we check its source unit (owner) instead.</td>
                         <td>
                             <ul>
                                 <li><code>normal</code> - Game is on Normal difficulty.</li>
@@ -289,7 +327,8 @@
                     <tr>
                         <td>MonsterTestElite</td>
                         <td><code>cond('MonsterTestElite', param)</code></td>
-                        <td>Check if a unit is a certain monster elite type. If the main unit of the scope is a missile or item, we check its source unit instead. If the unit is a player, return false.</td>
+                        <td>Check if a unit is a certain monster elite type. If the main unit of the scope is a missile
+                            or item, we check its source unit instead. If the unit is a player, return false.</td>
                         <td>
                             <ul>
                                 <li><code>unique</code> - Monster is a unique.</li>
@@ -317,7 +356,8 @@
                                 <li><code>rare</code> - Item is rare.</li>
                                 <li><code>magic</code> - Item is magic.</li>
                                 <li><code>crafted</code> - Item is crafted.</li>
-                                <li><code>lowquality</code> - Item is low quality (ex. Cracked, Crude, Damaged, Low Quality).</li>
+                                <li><code>lowquality</code> - Item is low quality (ex. Cracked, Crude, Damaged, Low
+                                    Quality).</li>
                                 <li><code>normal</code> - Item is normal quality.</li>
                                 <li><code>hiquality</code> - Item is high quality (ex. Superior).</li>
                                 <li><code>tempered</code> - Item is tempered (unused crafting mechanism).</li>
@@ -340,9 +380,9 @@
         </nav>
     </div>
 
-    <script src="../data/siteIndex.js"></script>
+    <script src="../data/siteindex.js"></script>
     <script src="../data/search.js"></script>
-    <script src="../script/siteSidebar.js"></script>
+    <script src="../script/sitesidebar.js"></script>
     <script>
         populateSiteSidebar("..", siteIndex);
     </script>
@@ -350,4 +390,5 @@
     <footer>
     </footer>
 </body>
+
 </html>

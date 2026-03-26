@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html lang=en>
+
 <head>
-    <title><##> - Diablo II: Resurrected Data Guide</title>
-    <link rel="icon" type="image/x-icon" href="../media/DiabloII.ico"/>
+    <title>
+        <##> - Diablo II: Resurrected Data Guide
+    </title>
+    <link rel="icon" type="image/x-icon" href="../media/DiabloII.ico" />
     <link rel="stylesheet" href="../style/main.css" />
     <link rel="stylesheet" href="../style/file.css" />
 </head>
+
 <body>
     <template id="field-template">
         <div class="field">
             <div class="field-columns">
                 <div class="field-column">
-                    <a class="field-name" href=""><h3>Name</h3></a>
+                    <a class="field-name" href="">
+                        <h3>Name</h3>
+                    </a>
                     <div class="field-alt-names"></div>
                 </div>
                 <div class="field-divider"></div>
@@ -61,19 +67,20 @@
     <script>
         var files = {};
     </script>
-    <script src="../data/siteIndex.js"></script>
+    <script src="../data/siteindex.js"></script>
     <script src="../data/search.js"></script>
-    <script src="../script/siteSidebar.js"></script>
+    <script src="../script/sitesidebar.js"></script>
     <script src="../data/files/<@@>.js"></script>
     <$$>
-    <script src="../script/file.js"></script>
-    <script>
-        populateSiteSidebar("..", siteIndex);
-        populateFile(files["<@@>"]);
-        populatePageSidebar(files["<@@>"]);
-    </script>
+        <script src="../script/file.js"></script>
+        <script>
+            populateSiteSidebar("..", siteIndex);
+            populateFile(files["<@@>"]);
+            populatePageSidebar(files["<@@>"]);
+        </script>
 
-    <footer>
-    </footer>
+        <footer>
+        </footer>
 </body>
+
 </html>
